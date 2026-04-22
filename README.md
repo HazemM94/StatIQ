@@ -53,7 +53,7 @@ Designed for clinical / epidemiological datasets with patient records.
 - Patient risk registry table sortable by risk score
 - Smoker / diabetic prevalence statistics
 
-### 🦕 Paleontology Module — الحفريات (Earthy/brown theme)
+### 🦕 Paleontology Module (Earthy/brown theme)
 Designed for geological and fossil datasets.
 
 - **Primary chart:** Depth (m) vs Fossil Age (Mya) scatter

@@ -1,0 +1,41 @@
+fossil_id,site,geological_era,taxon_group,age_mya,depth_m,size_cm,preservation,rock_type
+F001,Bahariya,Cretaceous,Dinosauria,95.0,42.5,340,Excellent,Sandstone
+F002,Wadi El-Hitan,Eocene,Mammalia,37.5,18.2,210,Good,Limestone
+F003,Fayum,Oligocene,Mammalia,30.0,12.8,85,Good,Shale
+F004,Siwa,Cambrian,Trilobita,510.0,188.4,4,Fair,Limestone
+F005,Bahariya,Cretaceous,Reptilia,98.5,45.1,120,Good,Sandstone
+F006,Wadi El-Hitan,Eocene,Mammalia,38.2,19.5,195,Excellent,Limestone
+F007,Kharga,Jurassic,Dinosauria,155.0,64.7,275,Fair,Mudstone
+F008,Fayum,Oligocene,Aves,28.5,11.4,32,Poor,Shale
+F009,Dakhla,Cretaceous,Reptilia,90.0,39.8,88,Good,Chalk
+F010,Siwa,Devonian,Echinodermata,380.0,142.6,15,Fair,Limestone
+F011,Bahariya,Cretaceous,Dinosauria,100.2,46.8,420,Good,Sandstone
+F012,Wadi El-Hitan,Eocene,Mammalia,36.8,17.1,175,Excellent,Limestone
+F013,Fayum,Oligocene,Mammalia,29.3,12.1,62,Good,Shale
+F014,Kharga,Jurassic,Dinosauria,150.0,61.5,310,Poor,Mudstone
+F015,Siwa,Ordovician,Trilobita,455.0,168.9,6,Fair,Limestone
+F016,Bahariya,Cretaceous,Reptilia,93.5,41.2,145,Excellent,Sandstone
+F017,Dakhla,Cretaceous,Aves,88.0,37.4,28,Good,Chalk
+F018,Fayum,Oligocene,Mammalia,31.0,13.5,95,Fair,Shale
+F019,Wadi El-Hitan,Eocene,Reptilia,40.1,21.3,165,Good,Limestone
+F020,Siwa,Silurian,Echinodermata,420.0,158.2,12,Poor,Limestone
+F021,Bahariya,Cretaceous,Dinosauria,97.3,44.0,385,Good,Sandstone
+F022,Fayum,Eocene,Mammalia,35.5,16.0,130,Excellent,Limestone
+F023,Kharga,Cretaceous,Reptilia,85.0,36.1,78,Good,Mudstone
+F024,Siwa,Cambrian,Trilobita,520.0,194.7,3,Fair,Limestone
+F025,Wadi El-Hitan,Eocene,Mammalia,38.9,20.2,220,Excellent,Limestone
+F026,Bahariya,Cretaceous,Dinosauria,103.0,48.3,460,Poor,Sandstone
+F027,Dakhla,Jurassic,Reptilia,160.0,67.9,92,Fair,Chalk
+F028,Fayum,Oligocene,Aves,27.8,10.9,25,Good,Shale
+F029,Siwa,Devonian,Flora,370.0,138.5,18,Poor,Shale
+F030,Bahariya,Cretaceous,Reptilia,91.0,40.3,110,Good,Sandstone
+F031,Wadi El-Hitan,Eocene,Mammalia,37.0,17.8,185,Good,Limestone
+F032,Fayum,Oligocene,Mammalia,30.8,13.0,72,Fair,Shale
+F033,Kharga,Jurassic,Dinosauria,145.0,59.3,295,Good,Mudstone
+F034,Siwa,Ordovician,Echinodermata,470.0,176.4,9,Fair,Limestone
+F035,Bahariya,Cretaceous,Dinosauria,99.0,45.7,395,Excellent,Sandstone
+F036,Dakhla,Cretaceous,Aves,86.5,37.0,22,Poor,Chalk
+F037,Wadi El-Hitan,Eocene,Reptilia,39.5,20.8,155,Good,Limestone
+F038,Fayum,Oligocene,Mammalia,29.0,11.8,58,Good,Shale
+F039,Bahariya,Cretaceous,Dinosauria,96.0,43.2,350,Fair,Sandstone
+F040,Siwa,Silurian,Trilobita,430.0,161.8,5,Poor,Limestone

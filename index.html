@@ -1,723 +1,1118 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StatIQ — Professional Statistical Analysis</title>
-<meta name="description" content="StatIQ v3.0 — Full-featured SPSS-like statistical analysis platform. Upload Excel/CSV and run descriptive stats, regression, ANOVA, correlation, and specialized Medical & Paleontology modules.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<!-- Chart.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<!-- SheetJS (real Excel parsing) -->
-<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-<!-- Styles -->
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StatIQ — Professional Statistical Analysis</title>
+  <meta name="description"
+    content="StatIQ v3.0 — Full-featured SPSS-like statistical analysis platform. Upload Excel/CSV and run descriptive stats, regression, ANOVA, correlation, and specialized Medical & Paleontology modules.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <!-- SheetJS (real Excel parsing) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="app">
+  <div class="app">
 
-<!-- ═══════════════ SIDEBAR ═══════════════ -->
-<aside class="sidebar">
-  <div class="brand">
-    <div class="brand-logo">SQ</div>
-    <div class="brand-text">
-      <div class="brand-name">Stat<span>IQ</span></div>
-      <div class="brand-ver">v3.0 · Full Edition</div>
-    </div>
-  </div>
-
-  <nav class="nav-area">
-    <div class="nav-section">Overview</div>
-    <button class="nav-item active" onclick="goPage('home')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z"/></svg>
-      Home Dashboard
-    </button>
-    <button class="nav-item" onclick="goPage('dataview')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6h12M6 6v7"/></svg>
-      Data View
-      <span class="nav-pill" id="nb-rows">—</span>
-    </button>
-    <button class="nav-item" onclick="goPage('import')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 10V2M5 5l3-3 3 3M2 11v2a1 1 0 001 1h10a1 1 0 001-1v-2"/></svg>
-      Import / Enter Data
-    </button>
-
-    <div class="nav-section">Descriptive</div>
-    <button class="nav-item" onclick="goPage('descriptive')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12l4-4 3 2 4-6"/></svg>
-      Frequencies &amp; Stats
-    </button>
-    <button class="nav-item" onclick="goPage('crosstabs')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
-      Crosstabs
-    </button>
-
-    <div class="nav-section">Inferential</div>
-    <button class="nav-item" onclick="goPage('compare')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 13V3M12 13V3M1 8h14"/></svg>
-      Compare Means (T-Tests)
-    </button>
-    <button class="nav-item" onclick="goPage('anova')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 13l3-5 3 3 3-7 3 5"/></svg>
-      ANOVA
-    </button>
-    <button class="nav-item" onclick="goPage('nonparam')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 11c2-3 4-6 6-4s4 4 6 1"/></svg>
-      Non-Parametric Tests
-    </button>
-
-    <div class="nav-section">Models</div>
-    <button class="nav-item" onclick="goPage('regression')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 13l12-10"/><circle cx="4" cy="11" r="1.5" fill="currentColor"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><circle cx="12" cy="5" r="1.5" fill="currentColor"/></svg>
-      Regression
-    </button>
-    <button class="nav-item" onclick="goPage('correlation')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="4" cy="12" r="1.5"/><circle cx="8" cy="7" r="1.5"/><circle cx="12" cy="4" r="1.5"/><circle cx="6" cy="10" r="1.5"/><circle cx="10" cy="6" r="1.5"/></svg>
-      Correlation Matrix
-    </button>
-    <button class="nav-item" onclick="goPage('factor')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5"/><path d="M8 3v10M3 8h10"/></svg>
-      Factor Analysis (PCA)
-    </button>
-
-    <div class="nav-section">Modules</div>
-    <button class="nav-item" onclick="goPage('medical')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2" width="6" height="12" rx="1.5"/><path d="M5 8h6M8 5v6"/></svg>
-      Medical Analysis 🏥
-      <span class="dot dot-green" style="margin-left:auto"></span>
-    </button>
-    <button class="nav-item" onclick="goPage('paleontology')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2c-3 0-5 2-5 5s3 7 5 7 5-4 5-7-2-5-5-5z"/><path d="M5 9c1-2 4-2 5 0"/></svg>
-      Paleontology 🦕 
-    </button>
-
-    <div class="nav-section">Output</div>
-    <button class="nav-item" onclick="goPage('charts')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="9" width="3" height="5" rx="1"/><rect x="6.5" y="5" width="3" height="9" rx="1"/><rect x="11" y="2" width="3" height="12" rx="1"/></svg>
-      Charts &amp; Graphs
-    </button>
-    <button class="nav-item" onclick="goPage('report')">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2H4a1 1 0 00-1 1v10a1 1 0 001 1h8a1 1 0 001-1V5l-3-3z"/><path d="M10 2v3h3M5 8h6M5 11h4"/></svg>
-      Export Report
-    </button>
-  </nav>
-
-  <div class="sidebar-bottom">
-    <div class="ds-card" onclick="goPage('import')">
-      <div class="ds-led" id="ds-led"></div>
-      <div class="ds-label">
-        <div class="ds-label-name" id="ds-name">No dataset loaded</div>
-        <div class="ds-label-meta" id="ds-meta">Click to import data</div>
-      </div>
-    </div>
-  </div>
-</aside>
-
-<!-- ═══════════════ MAIN ═══════════════ -->
-<div class="main">
-  <!-- Topbar -->
-  <div class="topbar">
-    <div class="tb-info">
-      <div class="tb-title" id="tb-title">Home Dashboard</div>
-      <div class="tb-sub" id="tb-sub">Statistical Analysis Platform</div>
-    </div>
-    <!-- Mode Toggles -->
-    <button id="mode-btn-medical" class="mode-btn" onclick="setMode('medical')" title="Switch to Medical Mode">
-      🏥 Medical Mode
-    </button>
-    <button id="mode-btn-paleo" class="mode-btn" onclick="setMode('paleo')" title="Switch to Paleontology Mode">
-      🦕 Paleontology Mode
-    </button>
-    <div class="tb-sep"></div>
-    <!-- Theme Toggle -->
-    <div style="display:flex;align-items:center;gap:7px">
-      <span style="font-size:12px;color:var(--text-muted)" id="theme-label">🌙</span>
-      <button class="theme-btn" onclick="toggleTheme()" title="Toggle light/dark mode">
-        <div class="theme-knob" id="theme-knob">☀</div>
-      </button>
-    </div>
-    <div class="tb-sep"></div>
-    <button class="btn btn-primary btn-sm" onclick="goPage('import')">+ Import Data</button>
-  </div>
-
-  <!-- Pages -->
-  <div class="content-area">
-
-    <!-- ══════ HOME ══════ -->
-    <div id="pg-home" class="page active">
-      <div class="page-hdr">
-        <h1 class="page-title">Welcome to <em>StatIQ</em></h1>
-        <p class="page-desc">Full-featured statistical analysis — load a dataset to begin. Upload Excel or CSV files, or use a sample dataset to explore Medical or Paleontology analysis.</p>
-      </div>
-
-      <div class="stepper" id="workflow">
-        <div class="step done"><div class="step-n">✓</div><div class="step-label">Load Data</div></div>
-        <div class="step-line done" id="sl1"></div>
-        <div class="step active" id="s2"><div class="step-n">2</div><div class="step-label">Explore</div></div>
-        <div class="step-line" id="sl2"></div>
-        <div class="step" id="s3"><div class="step-n">3</div><div class="step-label">Analyze</div></div>
-        <div class="step-line" id="sl3"></div>
-        <div class="step" id="s4"><div class="step-n">4</div><div class="step-label">Visualize</div></div>
-        <div class="step-line" id="sl4"></div>
-        <div class="step" id="s5"><div class="step-n">5</div><div class="step-label">Export</div></div>
-      </div>
-
-      <div class="tiles" id="home-tiles">
-        <div class="tile" style="--tile-c:var(--accent)"><div class="tile-ico">📦</div><div class="tile-label">Rows</div><div class="tile-val" id="h-rows">—</div><div class="tile-note">Records loaded</div></div>
-        <div class="tile" style="--tile-c:var(--purple)"><div class="tile-ico">📋</div><div class="tile-label">Variables</div><div class="tile-val" id="h-cols">—</div><div class="tile-note" id="h-types">No dataset</div></div>
-        <div class="tile" style="--tile-c:var(--green)"><div class="tile-ico">✅</div><div class="tile-label">Completeness</div><div class="tile-val" id="h-comp">—<small>%</small></div><div class="tile-note" id="h-miss">—</div></div>
-        <div class="tile" style="--tile-c:var(--amber)"><div class="tile-ico">🔬</div><div class="tile-label">Module</div><div class="tile-val" id="h-mod" style="font-size:15px;padding-top:4px">—</div><div class="tile-note">Auto-detected</div></div>
-      </div>
-
-      <!-- No data -->
-      <div id="home-empty">
-        <div class="g2 mb20">
-          <div class="sample-card" onclick="loadSample('medical')">
-            <div style="font-size:32px;margin-bottom:12px">🏥</div>
-            <div style="font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text-hi);margin-bottom:6px">Medical Patient Dataset</div>
-            <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;line-height:1.5">120 patients · 12 variables<br>Risk scoring, Age vs BP, correlations, regression</div>
-            <span class="badge bd-blue">▶ Load sample</span>
-          </div>
-          <div class="sample-card" onclick="loadSample('paleo')">
-            <div style="font-size:32px;margin-bottom:12px">🦕</div>
-            <div style="font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text-hi);margin-bottom:6px">Paleontology Dataset (الحفريات)</div>
-            <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;line-height:1.5">100 fossils · 12 variables<br>Geological eras, Depth vs Fossil Age, taxon groups</div>
-            <span class="badge bd-paleo">▶ Load sample</span>
-          </div>
-        </div>
-        <div class="insight ins-blue">
-          <div class="insight-title">Upload Your Own Data</div>
-          <div class="insight-body">Click <strong>+ Import Data</strong> to upload an <strong>.xlsx</strong> or <strong>.csv</strong> file. StatIQ uses SheetJS to parse Excel files entirely in the browser — no server required. Then switch between <strong>Medical Mode</strong> and <strong>Paleontology Mode</strong> for specialized analysis.</div>
+    <!-- ═══════════════ SIDEBAR ═══════════════ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">SQ</div>
+        <div class="brand-text">
+          <div class="brand-name">Stat<span>IQ</span></div>
+          <div class="brand-ver">v3.0 · Full Edition</div>
         </div>
       </div>
 
-      <!-- With data -->
-      <div id="home-data" style="display:none">
-        <!-- Summary Card -->
-        <div class="summary-card mb20">
-          <div class="summary-card-header">
-            <div class="card-title">📊 Quick Summary — Numeric Variables</div>
-            <span style="font-size:11px;color:var(--text-muted)">Mean · Max · Min · Std Dev</span>
-          </div>
-          <div style="overflow:auto;max-height:200px">
-            <table class="summary-table">
-              <thead>
-                <tr>
-                  <th>Variable</th>
-                  <th style="color:#4d85ff">Mean</th>
-                  <th style="color:#f0614c">Max</th>
-                  <th style="color:#22c97e">Min</th>
-                  <th style="color:#9d7cf0">Std Dev</th>
-                </tr>
-              </thead>
-              <tbody id="summary-card-body">
-                <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px">Load data to see summary statistics</td></tr>
-              </tbody>
-            </table>
+      <nav class="nav-area">
+        <div class="nav-section">Overview</div>
+        <button class="nav-item active" onclick="goPage('home')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" />
+          </svg>
+          Home Dashboard
+        </button>
+        <button class="nav-item" onclick="goPage('dataview')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2" y="3" width="12" height="10" rx="1.5" />
+            <path d="M2 6h12M6 6v7" />
+          </svg>
+          Data View
+          <span class="nav-pill" id="nb-rows">—</span>
+        </button>
+        <button class="nav-item" onclick="goPage('import')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M8 10V2M5 5l3-3 3 3M2 11v2a1 1 0 001 1h10a1 1 0 001-1v-2" />
+          </svg>
+          Import / Enter Data
+        </button>
+
+        <div class="nav-section">Descriptive</div>
+        <button class="nav-item" onclick="goPage('descriptive')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M2 12l4-4 3 2 4-6" />
+          </svg>
+          Frequencies &amp; Stats
+        </button>
+        <button class="nav-item" onclick="goPage('crosstabs')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2" y="2" width="5" height="5" rx="1" />
+            <rect x="9" y="2" width="5" height="5" rx="1" />
+            <rect x="2" y="9" width="5" height="5" rx="1" />
+            <rect x="9" y="9" width="5" height="5" rx="1" />
+          </svg>
+          Crosstabs
+        </button>
+
+        <div class="nav-section">Inferential</div>
+        <button class="nav-item" onclick="goPage('compare')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 13V3M12 13V3M1 8h14" />
+          </svg>
+          Compare Means (T-Tests)
+        </button>
+        <button class="nav-item" onclick="goPage('anova')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M2 13l3-5 3 3 3-7 3 5" />
+          </svg>
+          ANOVA
+        </button>
+        <button class="nav-item" onclick="goPage('nonparam')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M2 11c2-3 4-6 6-4s4 4 6 1" />
+          </svg>
+          Non-Parametric Tests
+        </button>
+
+        <div class="nav-section">Models</div>
+        <button class="nav-item" onclick="goPage('regression')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M2 13l12-10" />
+            <circle cx="4" cy="11" r="1.5" fill="currentColor" />
+            <circle cx="8" cy="8" r="1.5" fill="currentColor" />
+            <circle cx="12" cy="5" r="1.5" fill="currentColor" />
+          </svg>
+          Regression
+        </button>
+        <button class="nav-item" onclick="goPage('correlation')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="4" cy="12" r="1.5" />
+            <circle cx="8" cy="7" r="1.5" />
+            <circle cx="12" cy="4" r="1.5" />
+            <circle cx="6" cy="10" r="1.5" />
+            <circle cx="10" cy="6" r="1.5" />
+          </svg>
+          Correlation Matrix
+        </button>
+        <button class="nav-item" onclick="goPage('factor')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="8" cy="8" r="5" />
+            <path d="M8 3v10M3 8h10" />
+          </svg>
+          Factor Analysis (PCA)
+        </button>
+
+        <div class="nav-section">Modules</div>
+        <button class="nav-item" onclick="goPage('medical')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="5" y="2" width="6" height="12" rx="1.5" />
+            <path d="M5 8h6M8 5v6" />
+          </svg>
+          Medical Analysis 🏥
+          <span class="dot dot-green" style="margin-left:auto"></span>
+        </button>
+        <button class="nav-item" onclick="goPage('paleontology')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M8 2c-3 0-5 2-5 5s3 7 5 7 5-4 5-7-2-5-5-5z" />
+            <path d="M5 9c1-2 4-2 5 0" />
+          </svg>
+          Paleontology 🦕
+        </button>
+
+        <div class="nav-section">Output</div>
+        <button class="nav-item" onclick="goPage('charts')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2" y="9" width="3" height="5" rx="1" />
+            <rect x="6.5" y="5" width="3" height="9" rx="1" />
+            <rect x="11" y="2" width="3" height="12" rx="1" />
+          </svg>
+          Charts &amp; Graphs
+        </button>
+        <button class="nav-item" onclick="goPage('report')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M10 2H4a1 1 0 00-1 1v10a1 1 0 001 1h8a1 1 0 001-1V5l-3-3z" />
+            <path d="M10 2v3h3M5 8h6M5 11h4" />
+          </svg>
+          Export Report
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="ds-card" onclick="goPage('import')">
+          <div class="ds-led" id="ds-led"></div>
+          <div class="ds-label">
+            <div class="ds-label-name" id="ds-name">No dataset loaded</div>
+            <div class="ds-label-meta" id="ds-meta">Click to import data</div>
           </div>
         </div>
+      </div>
+    </aside>
 
-        <div class="g2 mb14">
-          <div class="card">
-            <div class="card-head">
-              <div><div class="card-title">Variable Overview</div><div class="card-sub">All columns in dataset</div></div>
+    <!-- ═══════════════ MAIN ═══════════════ -->
+    <div class="main">
+      <!-- Topbar -->
+      <div class="topbar">
+        <div class="tb-info">
+          <div class="tb-title" id="tb-title">Home Dashboard</div>
+          <div class="tb-sub" id="tb-sub">Statistical Analysis Platform</div>
+        </div>
+        <!-- Mode Toggles -->
+        <button id="mode-btn-medical" class="mode-btn" onclick="setMode('medical')" title="Switch to Medical Mode">
+          🏥 Medical Mode
+        </button>
+        <button id="mode-btn-paleo" class="mode-btn" onclick="setMode('paleo')" title="Switch to Paleontology Mode">
+          🦕 Paleontology Mode
+        </button>
+        <div class="tb-sep"></div>
+        <!-- Theme Toggle -->
+        <div style="display:flex;align-items:center;gap:7px">
+          <span style="font-size:12px;color:var(--text-muted)" id="theme-label">🌙</span>
+          <button class="theme-btn" onclick="toggleTheme()" title="Toggle light/dark mode">
+            <div class="theme-knob" id="theme-knob">☀</div>
+          </button>
+        </div>
+        <div class="tb-sep"></div>
+        <button class="btn btn-primary btn-sm" onclick="goPage('import')">+ Import Data</button>
+      </div>
+
+      <!-- Pages -->
+      <div class="content-area">
+
+        <!-- ══════ HOME ══════ -->
+        <div id="pg-home" class="page active">
+          <div class="page-hdr">
+            <h1 class="page-title">Welcome to <em>StatIQ</em></h1>
+            <p class="page-desc">Full-featured statistical analysis — load a dataset to begin. Upload Excel or CSV
+              files, or use a sample dataset to explore Medical or Paleontology analysis.</p>
+          </div>
+
+          <div class="stepper" id="workflow">
+            <div class="step done">
+              <div class="step-n">✓</div>
+              <div class="step-label">Load Data</div>
             </div>
-            <div class="var-list" id="home-vars"></div>
-          </div>
-          <div class="card">
-            <div class="card-head">
-              <div><div class="card-title">Quick Distribution</div><div class="card-sub">Histogram of selected variable</div></div>
-              <select class="btn btn-sm btn-ghost" id="hvar-sel" style="font-size:11px;padding:4px 8px" onchange="renderHomeHistogram()"></select>
+            <div class="step-line done" id="sl1"></div>
+            <div class="step active" id="s2">
+              <div class="step-n">2</div>
+              <div class="step-label">Explore</div>
             </div>
-            <div class="chart-wrap ch-md"><canvas id="ch-home"></canvas></div>
-          </div>
-        </div>
-        <div class="g2">
-          <div class="card">
-            <div class="card-head">
-              <div><div class="card-title">Auto Insights</div><div class="card-sub">Auto-detected patterns</div></div>
-              <button class="btn btn-ghost btn-sm" onclick="buildAutoInsights()">↺</button>
+            <div class="step-line" id="sl2"></div>
+            <div class="step" id="s3">
+              <div class="step-n">3</div>
+              <div class="step-label">Analyze</div>
             </div>
-            <div id="insights-list"></div>
-          </div>
-          <div class="card">
-            <div class="card-head"><div class="card-title">Data Preview</div><div class="card-sub">First 10 rows</div></div>
-            <div class="tbl-wrap" style="max-height:260px">
-              <table class="tbl"><thead id="prev-head"></thead><tbody id="prev-body"></tbody></table>
+            <div class="step-line" id="sl3"></div>
+            <div class="step" id="s4">
+              <div class="step-n">4</div>
+              <div class="step-label">Visualize</div>
+            </div>
+            <div class="step-line" id="sl4"></div>
+            <div class="step" id="s5">
+              <div class="step-n">5</div>
+              <div class="step-label">Export</div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- ══════ DATA VIEW ══════ -->
-    <div id="pg-dataview" class="page">
-      <div class="page-hdr">
-        <div class="flex flex-between mb12">
-          <div><h1 class="page-title">Data <em>View</em></h1><p class="page-desc">Editable spreadsheet — click any cell to edit</p></div>
-          <div class="flex"><button class="btn btn-sm" onclick="sortDataByFirst()">Sort ↑↓</button><button class="btn btn-danger btn-sm" onclick="clearAllData()">Clear</button></div>
-        </div>
-      </div>
-      <div class="card" style="padding:0;overflow:hidden">
-        <div class="dg-wrap" style="max-height:calc(100vh - 200px)">
-          <table class="dg" id="data-grid"></table>
-        </div>
-      </div>
-    </div>
+          <div class="tiles" id="home-tiles">
+            <div class="tile" style="--tile-c:var(--accent)">
+              <div class="tile-ico">📦</div>
+              <div class="tile-label">Rows</div>
+              <div class="tile-val" id="h-rows">—</div>
+              <div class="tile-note">Records loaded</div>
+            </div>
+            <div class="tile" style="--tile-c:var(--purple)">
+              <div class="tile-ico">📋</div>
+              <div class="tile-label">Variables</div>
+              <div class="tile-val" id="h-cols">—</div>
+              <div class="tile-note" id="h-types">No dataset</div>
+            </div>
+            <div class="tile" style="--tile-c:var(--green)">
+              <div class="tile-ico">✅</div>
+              <div class="tile-label">Completeness</div>
+              <div class="tile-val" id="h-comp">—<small>%</small></div>
+              <div class="tile-note" id="h-miss">—</div>
+            </div>
+            <div class="tile" style="--tile-c:var(--amber)">
+              <div class="tile-ico">🔬</div>
+              <div class="tile-label">Module</div>
+              <div class="tile-val" id="h-mod" style="font-size:15px;padding-top:4px">—</div>
+              <div class="tile-note">Auto-detected</div>
+            </div>
+          </div>
 
-    <!-- ══════ IMPORT ══════ -->
-    <div id="pg-import" class="page">
-      <div class="page-hdr">
-        <h1 class="page-title">Import / Enter <em>Data</em></h1>
-        <p class="page-desc">Upload a file (Excel .xlsx or .csv), paste CSV text, or enter data directly in the grid editor</p>
-      </div>
-      <div class="tabs">
-        <div class="tab on" onclick="switchImportTab('file',this)">📁 Upload File</div>
-        <div class="tab" onclick="switchImportTab('paste',this)">📋 Paste CSV</div>
-        <div class="tab" onclick="switchImportTab('manual',this)">✏️ Manual Grid</div>
-        <div class="tab" onclick="switchImportTab('samples',this)">🗂 Sample Data</div>
-      </div>
-
-      <div id="itab-file">
-        <div class="g2">
-          <div>
-            <div class="drop-zone" id="dz" onclick="document.getElementById('fi').click()" ondragover="onDragOver(event)" ondragleave="onDragLeave()" ondrop="onFileDrop(event)">
-              <span class="dz-ico">⬆️</span>
-              <div class="dz-title">Drop file here or click to browse</div>
-              <div class="dz-sub">Supports .csv, .xlsx, .xls, .tsv, .txt files</div>
-              <div class="flex mt12" style="justify-content:center;gap:6px;flex-wrap:wrap">
-                <span class="badge bd-gray">.csv</span><span class="badge bd-gray">.xlsx</span><span class="badge bd-gray">.xls</span><span class="badge bd-gray">.tsv</span>
+          <!-- No data -->
+          <div id="home-empty">
+            <div class="g2 mb20">
+              <div class="sample-card" onclick="loadSample('medical')">
+                <div style="font-size:32px;margin-bottom:12px">🏥</div>
+                <div
+                  style="font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text-hi);margin-bottom:6px">
+                  Medical Patient Dataset</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;line-height:1.5">120 patients · 12
+                  variables<br>Risk scoring, Age vs BP, correlations, regression</div>
+                <span class="badge bd-blue">▶ Load sample</span>
+              </div>
+              <div class="sample-card" onclick="loadSample('paleo')">
+                <div style="font-size:32px;margin-bottom:12px">🦕</div>
+                <div
+                  style="font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text-hi);margin-bottom:6px">
+                  Paleontology Dataset (الحفريات)</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;line-height:1.5">100 fossils · 12
+                  variables<br>Geological eras, Depth vs Fossil Age, taxon groups</div>
+                <span class="badge bd-paleo">▶ Load sample</span>
               </div>
             </div>
-            <input type="file" id="fi" accept=".csv,.tsv,.txt,.xlsx,.xls" style="display:none" onchange="onFileChange(event)">
-            <div id="file-status" class="mt12"></div>
-          </div>
-          <div class="card">
-            <div class="card-title mb12">How Import Works</div>
-            <div class="insight ins-blue mb8">
-              <div class="insight-title">Excel (.xlsx / .xls)</div>
-              <div class="insight-body">Parsed directly in your browser using <code class="c">SheetJS</code> — no server upload needed. First sheet is loaded automatically.</div>
-            </div>
-            <div class="insight ins-green mb8">
-              <div class="insight-title">CSV / TSV / TXT</div>
-              <div class="insight-body">Auto-delimiter detection. First row must be column headers.</div>
-            </div>
-            <div class="insight ins-purple">
-              <div class="insight-title">Auto Module Detection</div>
-              <div class="insight-body">Column names are analyzed to automatically switch between Medical and Paleontology modules.</div>
+            <div class="insight ins-blue">
+              <div class="insight-title">Upload Your Own Data</div>
+              <div class="insight-body">Click <strong>+ Import Data</strong> to upload an <strong>.xlsx</strong> or
+                <strong>.csv</strong> file. StatIQ uses SheetJS to parse Excel files entirely in the browser — no server
+                required. Then switch between <strong>Medical Mode</strong> and <strong>Paleontology Mode</strong> for
+                specialized analysis.</div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div id="itab-paste" style="display:none">
-        <div class="field"><label>Paste CSV or tab-separated data — first row = column headers</label>
-          <textarea class="inp" id="paste-area" rows="12" style="font-family:var(--font-mono);font-size:11.5px" placeholder="patient_id,age,gender,bmi,systolic_bp,glucose&#10;P001,67,M,31.2,145,132&#10;P002,34,F,22.4,118,89&#10;P003,58,M,27.8,160,105"></textarea>
-        </div>
-        <button class="btn btn-primary" onclick="parsePastedCSV()">Parse &amp; Load →</button>
-      </div>
-
-      <div id="itab-manual" style="display:none">
-        <div class="flex mb12" style="gap:10px;flex-wrap:wrap">
-          <div class="field" style="margin:0"><label>Rows</label><input type="number" class="inp" id="mr" value="10" min="2" max="500" style="width:72px"></div>
-          <div class="field" style="margin:0"><label>Columns</label><input type="number" class="inp" id="mc" value="6" min="2" max="30" style="width:72px"></div>
-          <button class="btn" style="margin-top:19px" onclick="buildManualGrid()">Build Grid</button>
-          <button class="btn btn-primary" style="margin-top:19px" onclick="importManualData()">Import Data →</button>
-        </div>
-        <div class="card" style="padding:0;overflow:hidden">
-          <div style="overflow:auto;max-height:420px"><table class="dg" id="manual-grid"></table></div>
-        </div>
-      </div>
-
-      <div id="itab-samples" style="display:none">
-        <div class="g2">
-          <div class="sample-card" style="border-color:rgba(77,133,255,.25)" onclick="loadSample('medical')">
-            <div style="font-size:28px;margin-bottom:10px">🏥</div>
-            <div style="font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text-hi);margin-bottom:6px">Medical Patient Dataset</div>
-            <div style="font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:12px">120 patients · 12 variables<br>Age, gender, BMI, blood pressure, glucose, cholesterol, risk scoring</div>
-            <div class="flex mb12" style="flex-wrap:wrap;gap:5px">
-              <span class="badge bd-blue">Medical</span><span class="badge bd-gray">120 rows</span><span class="badge bd-gray">12 cols</span>
+          <!-- With data -->
+          <div id="home-data" style="display:none">
+            <!-- Summary Card -->
+            <div class="summary-card mb20">
+              <div class="summary-card-header">
+                <div class="card-title">📊 Quick Summary — Numeric Variables</div>
+                <span style="font-size:11px;color:var(--text-muted)">Mean · Max · Min · Std Dev</span>
+              </div>
+              <div style="overflow:auto;max-height:200px">
+                <table class="summary-table">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th style="color:#4d85ff">Mean</th>
+                      <th style="color:#f0614c">Max</th>
+                      <th style="color:#22c97e">Min</th>
+                      <th style="color:#9d7cf0">Std Dev</th>
+                    </tr>
+                  </thead>
+                  <tbody id="summary-card-body">
+                    <tr>
+                      <td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px">Load data to see
+                        summary statistics</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
-            <button class="btn btn-primary fw">Load Medical Sample</button>
-          </div>
-          <div class="sample-card" style="border-color:rgba(200,146,58,.25)" onclick="loadSample('paleo')">
-            <div style="font-size:28px;margin-bottom:10px">🦕</div>
-            <div style="font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text-hi);margin-bottom:6px">Paleontology Dataset (الحفريات)</div>
-            <div style="font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:12px">100 fossils · 12 variables<br>Geological era, taxon group, depth, fossil age, preservation</div>
-            <div class="flex mb12" style="flex-wrap:wrap;gap:5px">
-              <span class="badge bd-paleo">Paleontology</span><span class="badge bd-gray">100 rows</span><span class="badge bd-gray">12 cols</span>
-            </div>
-            <button class="btn btn-paleo fw">Load Paleontology Sample</button>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- ══════ DESCRIPTIVE ══════ -->
-    <div id="pg-descriptive" class="page">
-      <div class="page-hdr"><h1 class="page-title">Frequencies &amp; <em>Descriptive Statistics</em></h1><p class="page-desc">Complete summary statistics, frequency tables, percentiles, and distributions for every variable</p></div>
-      <div id="desc-gate"></div>
-      <div id="desc-body" style="display:none">
-        <div class="tiles" id="desc-tiles"></div>
-        <div class="g2 mb14">
-          <div class="card">
-            <div class="card-head">
-              <div><div class="card-title">Variable Distribution</div><div class="card-sub">Select a variable to view histogram</div></div>
-              <select class="inp" id="desc-sel" onchange="updateDescriptiveChart()" style="width:160px;font-size:11px;padding:5px 8px"></select>
+            <div class="g2 mb14">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">Variable Overview</div>
+                    <div class="card-sub">All columns in dataset</div>
+                  </div>
+                </div>
+                <div class="var-list" id="home-vars"></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">Quick Distribution</div>
+                    <div class="card-sub">Histogram of selected variable</div>
+                  </div>
+                  <select class="btn btn-sm btn-ghost" id="hvar-sel" style="font-size:11px;padding:4px 8px"
+                    onchange="renderHomeHistogram()"></select>
+                </div>
+                <div class="chart-wrap ch-md"><canvas id="ch-home"></canvas></div>
+              </div>
             </div>
-            <div class="chart-wrap ch-lg"><canvas id="ch-desc"></canvas></div>
-          </div>
-          <div class="card">
-            <div class="card-head"><div class="card-title">Descriptive Statistics</div></div>
-            <div class="tbl-wrap" style="max-height:340px">
-              <table class="tbl"><thead><tr><th>Statistic</th><th>Value</th></tr></thead><tbody id="desc-stats-body"></tbody></table>
-            </div>
-          </div>
-        </div>
-        <div class="card mb14">
-          <div class="card-head"><div class="card-title">All Variables — Complete Summary</div><button class="btn btn-ghost btn-sm" onclick="copyTableToClipboard('desc-all')">Copy Table</button></div>
-          <div class="tbl-wrap" style="max-height:320px">
-            <table class="tbl" id="desc-all"><thead><tr><th>Variable</th><th>Type</th><th>N</th><th>Mean</th><th>Median</th><th>Std Dev</th><th>Variance</th><th>Min</th><th>Max</th><th>Range</th><th>Skewness</th><th>Kurtosis</th><th>SE Mean</th><th>Missing</th></tr></thead><tbody id="desc-all-body"></tbody></table>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div class="card-title">Frequency Table</div><div class="card-sub">Distribution of values for selected variable</div></div>
-          <select class="inp mb12" id="freq-sel" onchange="updateFrequencyTable()" style="max-width:240px"></select>
-          <div class="tbl-wrap" style="max-height:260px">
-            <table class="tbl"><thead><tr><th>Value</th><th>Frequency</th><th>Percent %</th><th>Valid %</th><th>Cumulative %</th></tr></thead><tbody id="freq-body"></tbody></table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════ CROSSTABS ══════ -->
-    <div id="pg-crosstabs" class="page">
-      <div class="page-hdr"><h1 class="page-title"><em>Crosstabs</em> &amp; Chi-Square</h1><p class="page-desc">Cross-tabulation with chi-square test of independence, Cramer's V, and Phi coefficient</p></div>
-      <div id="ct-gate"></div>
-      <div id="ct-body" style="display:none">
-        <div class="card mb14">
-          <div class="g2">
-            <div class="field"><label>Row Variable</label><select class="inp" id="ct-row"></select></div>
-            <div class="field"><label>Column Variable</label><select class="inp" id="ct-col"></select></div>
-          </div>
-          <button class="btn btn-primary" onclick="runCrosstabs()">Run Crosstabs →</button>
-        </div>
-        <div id="ct-out"></div>
-      </div>
-    </div>
-
-    <!-- ══════ COMPARE MEANS ══════ -->
-    <div id="pg-compare" class="page">
-      <div class="page-hdr"><h1 class="page-title">Compare <em>Means</em></h1><p class="page-desc">One-sample, independent samples, and paired samples t-tests with effect sizes</p></div>
-      <div id="cmp-gate"></div>
-      <div id="cmp-body" style="display:none">
-        <div class="tabs">
-          <div class="tab on" onclick="cmpTab('t1',this)">One-Sample T-Test</div>
-          <div class="tab" onclick="cmpTab('t2',this)">Independent Samples</div>
-          <div class="tab" onclick="cmpTab('tp',this)">Paired Samples</div>
-        </div>
-        <div id="ct-t1">
-          <div class="g2">
-            <div class="card">
-              <div class="card-title mb12">Test Configuration</div>
-              <div class="field"><label>Test Variable</label><select class="inp" id="t1-var"></select></div>
-              <div class="field"><label>Hypothesised Mean (μ₀)</label><input type="number" class="inp" id="t1-mu" value="0"></div>
-              <div class="field"><label>Significance Level (α)</label><select class="inp" id="t1-a"><option value=".05">.05</option><option value=".01">.01</option><option value=".10">.10</option></select></div>
-              <button class="btn btn-primary fw" onclick="runT1()">Run Test →</button>
-            </div>
-            <div class="card" id="t1-out"><p style="color:var(--text-muted);font-size:12px">Configure parameters and click Run</p></div>
-          </div>
-        </div>
-        <div id="ct-t2" style="display:none">
-          <div class="g2">
-            <div class="card">
-              <div class="field"><label>Variable 1</label><select class="inp" id="t2-v1"></select></div>
-              <div class="field"><label>Variable 2</label><select class="inp" id="t2-v2"></select></div>
-              <div class="field"><label>α</label><select class="inp" id="t2-a"><option value=".05">.05</option><option value=".01">.01</option><option value=".10">.10</option></select></div>
-              <button class="btn btn-primary fw" onclick="runT2()">Run Independent T-Test →</button>
-            </div>
-            <div class="card" id="t2-out"><p style="color:var(--text-muted);font-size:12px">Configure and run</p></div>
-          </div>
-        </div>
-        <div id="ct-tp" style="display:none">
-          <div class="g2">
-            <div class="card">
-              <div class="field"><label>Variable 1 (Before)</label><select class="inp" id="tp-v1"></select></div>
-              <div class="field"><label>Variable 2 (After)</label><select class="inp" id="tp-v2"></select></div>
-              <button class="btn btn-primary fw" onclick="runTP()">Run Paired T-Test →</button>
-            </div>
-            <div class="card" id="tp-out"><p style="color:var(--text-muted);font-size:12px">Configure and run</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════ ANOVA ══════ -->
-    <div id="pg-anova" class="page">
-      <div class="page-hdr"><h1 class="page-title">Analysis of <em>Variance</em></h1><p class="page-desc">One-way ANOVA with F-test, eta-squared effect size, and group means plot</p></div>
-      <div id="anova-gate"></div>
-      <div id="anova-body" style="display:none">
-        <div class="g2 mb14">
-          <div class="card">
-            <div class="field"><label>Dependent Variable (Numeric)</label><select class="inp" id="av-dep"></select></div>
-            <div class="field"><label>Factor / Grouping Variable</label><select class="inp" id="av-fac"></select></div>
-            <button class="btn btn-primary fw" onclick="runAnova()">Run One-Way ANOVA →</button>
-          </div>
-          <div class="card" id="anova-out"><p style="color:var(--text-muted);font-size:12px">Select variables and run ANOVA</p></div>
-        </div>
-        <div class="card" id="anova-chart-card" style="display:none">
-          <div class="card-head"><div class="card-title">Group Means Comparison</div></div>
-          <div class="chart-wrap ch-md"><canvas id="ch-anova"></canvas></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════ NON-PARAMETRIC ══════ -->
-    <div id="pg-nonparam" class="page">
-      <div class="page-hdr"><h1 class="page-title"><em>Non-Parametric</em> Tests</h1><p class="page-desc">Mann-Whitney U, Wilcoxon signed-rank, Kruskal-Wallis H, and Chi-Square goodness-of-fit</p></div>
-      <div id="np-gate"></div>
-      <div id="np-body" style="display:none">
-        <div class="tabs">
-          <div class="tab on" onclick="npTab('mw',this)">Mann-Whitney U</div>
-          <div class="tab" onclick="npTab('wx',this)">Wilcoxon</div>
-          <div class="tab" onclick="npTab('kw',this)">Kruskal-Wallis</div>
-          <div class="tab" onclick="npTab('chi',this)">Chi-Square GOF</div>
-        </div>
-        <div id="np-mw"><div class="g2"><div class="card">
-          <div class="field"><label>Variable 1</label><select class="inp" id="mw-v1"></select></div>
-          <div class="field"><label>Variable 2</label><select class="inp" id="mw-v2"></select></div>
-          <button class="btn btn-primary fw" onclick="runMW()">Run Mann-Whitney U →</button>
-        </div><div class="card" id="mw-out"><p style="color:var(--text-muted);font-size:12px">Run test to see results</p></div></div></div>
-        <div id="np-wx" style="display:none"><div class="g2"><div class="card">
-          <div class="field"><label>Variable 1</label><select class="inp" id="wx-v1"></select></div>
-          <div class="field"><label>Variable 2</label><select class="inp" id="wx-v2"></select></div>
-          <button class="btn btn-primary fw" onclick="runWX()">Run Wilcoxon →</button>
-        </div><div class="card" id="wx-out"><p style="color:var(--text-muted);font-size:12px">Run test to see results</p></div></div></div>
-        <div id="np-kw" style="display:none"><div class="g2"><div class="card">
-          <div class="field"><label>Numeric Variable</label><select class="inp" id="kw-dep"></select></div>
-          <div class="field"><label>Grouping Variable</label><select class="inp" id="kw-grp"></select></div>
-          <button class="btn btn-primary fw" onclick="runKW()">Run Kruskal-Wallis →</button>
-        </div><div class="card" id="kw-out"><p style="color:var(--text-muted);font-size:12px">Run test to see results</p></div></div></div>
-        <div id="np-chi" style="display:none"><div class="g2"><div class="card">
-          <div class="field"><label>Categorical Variable</label><select class="inp" id="chi-v"></select></div>
-          <button class="btn btn-primary fw" onclick="runChiGOF()">Run Chi-Square GOF →</button>
-        </div><div class="card" id="chi-out"><p style="color:var(--text-muted);font-size:12px">Run test to see results</p></div></div></div>
-      </div>
-    </div>
-
-    <!-- ══════ REGRESSION ══════ -->
-    <div id="pg-regression" class="page">
-      <div class="page-hdr"><h1 class="page-title">Regression <em>Analysis</em></h1><p class="page-desc">Simple linear and multiple regression with R², ANOVA table, coefficients, and residual diagnostics</p></div>
-      <div id="reg-gate"></div>
-      <div id="reg-body" style="display:none">
-        <div class="tabs">
-          <div class="tab on" onclick="regTab('sl',this)">Simple Linear</div>
-          <div class="tab" onclick="regTab('mr',this)">Multiple Regression</div>
-        </div>
-        <div id="rt-sl">
-          <div class="g2 mb14">
-            <div class="card">
-              <div class="field"><label>Dependent Variable (Y)</label><select class="inp" id="sl-y"></select></div>
-              <div class="field"><label>Independent Variable (X)</label><select class="inp" id="sl-x"></select></div>
-              <button class="btn btn-primary fw" onclick="runSLR()">Run Linear Regression →</button>
-            </div>
-            <div class="card" id="slr-out"><p style="color:var(--text-muted);font-size:12px">Select variables and run</p></div>
-          </div>
-          <div class="card" id="slr-chart-card" style="display:none">
-            <div class="card-head"><div class="card-title">Regression Plot</div><div class="card-sub" id="slr-eq"></div></div>
-            <div class="chart-wrap ch-lg"><canvas id="ch-slr"></canvas></div>
-          </div>
-        </div>
-        <div id="rt-mr" style="display:none">
-          <div class="card mb14">
             <div class="g2">
-              <div class="field"><label>Dependent Variable (Y)</label><select class="inp" id="mr-y"></select></div>
-              <div class="field"><label>Predictors (X) — Ctrl/⌘ for multiple</label><select class="inp" id="mr-xs" multiple style="height:100px"></select></div>
-            </div>
-            <button class="btn btn-primary mt12" onclick="runMR()">Run Multiple Regression →</button>
-          </div>
-          <div id="mr-out"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════ CORRELATION ══════ -->
-    <div id="pg-correlation" class="page">
-      <div class="page-hdr"><h1 class="page-title">Correlation <em>Matrix</em></h1><p class="page-desc">Pearson and Spearman rank-order correlations with significance highlighting</p></div>
-      <div id="corr-gate"></div>
-      <div id="corr-body" style="display:none">
-        <div class="g2 mb14">
-          <div class="card">
-            <div class="card-head">
-              <div><div class="card-title">Correlation Matrix</div><div class="card-sub">Hover cells for exact values</div></div>
-              <select class="inp" id="corr-method" onchange="buildCorrMatrix()" style="width:120px;font-size:11px;padding:5px 8px"><option>Pearson</option><option>Spearman</option></select>
-            </div>
-            <div class="corr-outer" id="corr-matrix-wrap"></div>
-          </div>
-          <div>
-            <div class="card mb14">
-              <div class="card-head"><div class="card-title">Scatter Plot</div></div>
-              <div class="flex mb10" style="gap:6px">
-                <select class="inp" id="sc-x" onchange="updateScatter()" style="flex:1;font-size:11px"></select>
-                <span style="color:var(--text-muted);padding-top:9px;font-size:11px;flex-shrink:0">vs</span>
-                <select class="inp" id="sc-y" onchange="updateScatter()" style="flex:1;font-size:11px"></select>
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">Auto Insights</div>
+                    <div class="card-sub">Auto-detected patterns</div>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" onclick="buildAutoInsights()">↺</button>
+                </div>
+                <div id="insights-list"></div>
               </div>
-              <div class="chart-wrap ch-md"><canvas id="ch-scatter"></canvas></div>
-              <div id="sc-rval" class="mt8" style="text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--text-body)"></div>
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Data Preview</div>
+                  <div class="card-sub">First 10 rows</div>
+                </div>
+                <div class="tbl-wrap" style="max-height:260px">
+                  <table class="tbl">
+                    <thead id="prev-head"></thead>
+                    <tbody id="prev-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════ DATA VIEW ══════ -->
+        <div id="pg-dataview" class="page">
+          <div class="page-hdr">
+            <div class="flex flex-between mb12">
+              <div>
+                <h1 class="page-title">Data <em>View</em></h1>
+                <p class="page-desc">Editable spreadsheet — click any cell to edit</p>
+              </div>
+              <div class="flex"><button class="btn btn-sm" onclick="sortDataByFirst()">Sort ↑↓</button><button
+                  class="btn btn-danger btn-sm" onclick="clearAllData()">Clear</button></div>
+            </div>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden">
+            <div class="dg-wrap" style="max-height:calc(100vh - 200px)">
+              <table class="dg" id="data-grid"></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════ IMPORT ══════ -->
+        <div id="pg-import" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title">Import / Enter <em>Data</em></h1>
+            <p class="page-desc">Upload a file (Excel .xlsx or .csv), paste CSV text, or enter data directly in the grid
+              editor</p>
+          </div>
+          <div class="tabs">
+            <div class="tab on" onclick="switchImportTab('file',this)">📁 Upload File</div>
+            <div class="tab" onclick="switchImportTab('paste',this)">📋 Paste CSV</div>
+            <div class="tab" onclick="switchImportTab('manual',this)">✏️ Manual Grid</div>
+            <div class="tab" onclick="switchImportTab('samples',this)">🗂 Sample Data</div>
+          </div>
+
+          <div id="itab-file">
+            <div class="g2">
+              <div>
+                <div class="drop-zone" id="dz" onclick="document.getElementById('fi').click()"
+                  ondragover="onDragOver(event)" ondragleave="onDragLeave()" ondrop="onFileDrop(event)">
+                  <span class="dz-ico">⬆️</span>
+                  <div class="dz-title">Drop file here or click to browse</div>
+                  <div class="dz-sub">Supports .csv, .xlsx, .xls, .tsv, .txt files</div>
+                  <div class="flex mt12" style="justify-content:center;gap:6px;flex-wrap:wrap">
+                    <span class="badge bd-gray">.csv</span><span class="badge bd-gray">.xlsx</span><span
+                      class="badge bd-gray">.xls</span><span class="badge bd-gray">.tsv</span>
+                  </div>
+                </div>
+                <input type="file" id="fi" accept=".csv,.tsv,.txt,.xlsx,.xls" style="display:none"
+                  onchange="onFileChange(event)">
+                <div id="file-status" class="mt12"></div>
+              </div>
+              <div class="card">
+                <div class="card-title mb12">How Import Works</div>
+                <div class="insight ins-blue mb8">
+                  <div class="insight-title">Excel (.xlsx / .xls)</div>
+                  <div class="insight-body">Parsed directly in your browser using <code class="c">SheetJS</code> — no
+                    server upload needed. First sheet is loaded automatically.</div>
+                </div>
+                <div class="insight ins-green mb8">
+                  <div class="insight-title">CSV / TSV / TXT</div>
+                  <div class="insight-body">Auto-delimiter detection. First row must be column headers.</div>
+                </div>
+                <div class="insight ins-purple">
+                  <div class="insight-title">Auto Module Detection</div>
+                  <div class="insight-body">Column names are analyzed to automatically switch between Medical and
+                    Paleontology modules.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="itab-paste" style="display:none">
+            <div class="field"><label>Paste CSV or tab-separated data — first row = column headers</label>
+              <textarea class="inp" id="paste-area" rows="12" style="font-family:var(--font-mono);font-size:11.5px"
+                placeholder="patient_id,age,gender,bmi,systolic_bp,glucose&#10;P001,67,M,31.2,145,132&#10;P002,34,F,22.4,118,89&#10;P003,58,M,27.8,160,105"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="parsePastedCSV()">Parse &amp; Load →</button>
+          </div>
+
+          <div id="itab-manual" style="display:none">
+            <div class="flex mb12" style="gap:10px;flex-wrap:wrap">
+              <div class="field" style="margin:0"><label>Rows</label><input type="number" class="inp" id="mr" value="10"
+                  min="2" max="500" style="width:72px"></div>
+              <div class="field" style="margin:0"><label>Columns</label><input type="number" class="inp" id="mc"
+                  value="6" min="2" max="30" style="width:72px"></div>
+              <button class="btn" style="margin-top:19px" onclick="buildManualGrid()">Build Grid</button>
+              <button class="btn btn-primary" style="margin-top:19px" onclick="importManualData()">Import Data
+                →</button>
+            </div>
+            <div class="card" style="padding:0;overflow:hidden">
+              <div style="overflow:auto;max-height:420px">
+                <table class="dg" id="manual-grid"></table>
+              </div>
+            </div>
+          </div>
+
+          <div id="itab-samples" style="display:none">
+            <div class="g2">
+              <div class="sample-card" style="border-color:rgba(77,133,255,.25)" onclick="loadSample('medical')">
+                <div style="font-size:28px;margin-bottom:10px">🏥</div>
+                <div
+                  style="font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text-hi);margin-bottom:6px">
+                  Medical Patient Dataset</div>
+                <div style="font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:12px">120 patients · 12
+                  variables<br>Age, gender, BMI, blood pressure, glucose, cholesterol, risk scoring</div>
+                <div class="flex mb12" style="flex-wrap:wrap;gap:5px">
+                  <span class="badge bd-blue">Medical</span><span class="badge bd-gray">120 rows</span><span
+                    class="badge bd-gray">12 cols</span>
+                </div>
+                <button class="btn btn-primary fw">Load Medical Sample</button>
+              </div>
+              <div class="sample-card" style="border-color:rgba(200,146,58,.25)" onclick="loadSample('paleo')">
+                <div style="font-size:28px;margin-bottom:10px">🦕</div>
+                <div
+                  style="font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text-hi);margin-bottom:6px">
+                  Paleontology Dataset (الحفريات)</div>
+                <div style="font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:12px">100 fossils · 12
+                  variables<br>Geological era, taxon group, depth, fossil age, preservation</div>
+                <div class="flex mb12" style="flex-wrap:wrap;gap:5px">
+                  <span class="badge bd-paleo">Paleontology</span><span class="badge bd-gray">100 rows</span><span
+                    class="badge bd-gray">12 cols</span>
+                </div>
+                <button class="btn btn-paleo fw">Load Paleontology Sample</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════ DESCRIPTIVE ══════ -->
+        <div id="pg-descriptive" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title">Frequencies &amp; <em>Descriptive Statistics</em></h1>
+            <p class="page-desc">Complete summary statistics, frequency tables, percentiles, and distributions for every
+              variable</p>
+          </div>
+          <div id="desc-gate"></div>
+          <div id="desc-body" style="display:none">
+            <div class="tiles" id="desc-tiles"></div>
+            <div class="g2 mb14">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">Variable Distribution</div>
+                    <div class="card-sub">Select a variable to view histogram</div>
+                  </div>
+                  <select class="inp" id="desc-sel" onchange="updateDescriptiveChart()"
+                    style="width:160px;font-size:11px;padding:5px 8px"></select>
+                </div>
+                <div class="chart-wrap ch-lg"><canvas id="ch-desc"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Descriptive Statistics</div>
+                </div>
+                <div class="tbl-wrap" style="max-height:340px">
+                  <table class="tbl">
+                    <thead>
+                      <tr>
+                        <th>Statistic</th>
+                        <th>Value</th>
+                      </tr>
+                    </thead>
+                    <tbody id="desc-stats-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="card mb14">
+              <div class="card-head">
+                <div class="card-title">All Variables — Complete Summary</div><button class="btn btn-ghost btn-sm"
+                  onclick="copyTableToClipboard('desc-all')">Copy Table</button>
+              </div>
+              <div class="tbl-wrap" style="max-height:320px">
+                <table class="tbl" id="desc-all">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Type</th>
+                      <th>N</th>
+                      <th>Mean</th>
+                      <th>Median</th>
+                      <th>Std Dev</th>
+                      <th>Variance</th>
+                      <th>Min</th>
+                      <th>Max</th>
+                      <th>Range</th>
+                      <th>Skewness</th>
+                      <th>Kurtosis</th>
+                      <th>SE Mean</th>
+                      <th>Missing</th>
+                    </tr>
+                  </thead>
+                  <tbody id="desc-all-body"></tbody>
+                </table>
+              </div>
             </div>
             <div class="card">
-              <div class="card-head"><div class="card-title">Strong Correlations (|r|&gt;0.3)</div></div>
-              <div class="tbl-wrap" style="max-height:180px">
-                <table class="tbl"><thead><tr><th>Var 1</th><th>Var 2</th><th>r</th><th>Strength</th><th>Direction</th></tr></thead><tbody id="corr-pairs-body"></tbody></table>
+              <div class="card-head">
+                <div class="card-title">Frequency Table</div>
+                <div class="card-sub">Distribution of values for selected variable</div>
+              </div>
+              <select class="inp mb12" id="freq-sel" onchange="updateFrequencyTable()" style="max-width:240px"></select>
+              <div class="tbl-wrap" style="max-height:260px">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>Value</th>
+                      <th>Frequency</th>
+                      <th>Percent %</th>
+                      <th>Valid %</th>
+                      <th>Cumulative %</th>
+                    </tr>
+                  </thead>
+                  <tbody id="freq-body"></tbody>
+                </table>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- ══════ FACTOR ANALYSIS ══════ -->
-    <div id="pg-factor" class="page">
-      <div class="page-hdr"><h1 class="page-title">Factor Analysis <em>(PCA)</em></h1><p class="page-desc">Principal Component Analysis — reduce dimensionality and identify latent structure</p></div>
-      <div id="fa-gate"></div>
-      <div id="fa-body" style="display:none">
-        <div class="card mb14">
-          <div class="field"><label>Select Variables for PCA (hold Ctrl/⌘ to select multiple)</label><select class="inp" id="fa-vars" multiple style="height:130px"></select></div>
-          <button class="btn btn-primary" onclick="runPCA()">Run PCA →</button>
+        <!-- ══════ CROSSTABS ══════ -->
+        <div id="pg-crosstabs" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title"><em>Crosstabs</em> &amp; Chi-Square</h1>
+            <p class="page-desc">Cross-tabulation with chi-square test of independence, Cramer's V, and Phi coefficient
+            </p>
+          </div>
+          <div id="ct-gate"></div>
+          <div id="ct-body" style="display:none">
+            <div class="card mb14">
+              <div class="g2">
+                <div class="field"><label>Row Variable</label><select class="inp" id="ct-row"></select></div>
+                <div class="field"><label>Column Variable</label><select class="inp" id="ct-col"></select></div>
+              </div>
+              <button class="btn btn-primary" onclick="runCrosstabs()">Run Crosstabs →</button>
+            </div>
+            <div id="ct-out"></div>
+          </div>
         </div>
-        <div id="fa-out"></div>
-      </div>
-    </div>
 
-    <!-- ══════ MEDICAL ══════ -->
-    <div id="pg-medical" class="page">
-      <div class="page-hdr">
-        <h1 class="page-title">Medical <em>Analysis</em> 🏥</h1>
-        <p class="page-desc" style="color:var(--medical)">Patient health metrics · Age vs Blood Pressure · Risk scoring · Clinical correlations</p>
-      </div>
-      <div id="med-gate"></div>
-      <div id="med-body" style="display:none">
-        <div class="tiles" id="med-tiles"></div>
-        <!-- Primary chart: Age vs Blood Pressure -->
-        <div class="card mb14">
-          <div class="card-head">
-            <div><div class="card-title">Age vs Systolic Blood Pressure</div><div class="card-sub">Primary Health Metric — scatter plot</div></div>
+        <!-- ══════ COMPARE MEANS ══════ -->
+        <div id="pg-compare" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title">Compare <em>Means</em></h1>
+            <p class="page-desc">One-sample, independent samples, and paired samples t-tests with effect sizes</p>
           </div>
-          <div class="chart-wrap ch-lg"><canvas id="ch-med-ageBP"></canvas></div>
-        </div>
-        <div class="g2 mb14">
-          <div class="card">
-            <div class="card-head"><div class="card-title">Risk Level Distribution</div></div>
-            <div class="chart-wrap ch-md"><canvas id="ch-med-risk"></canvas></div>
-          </div>
-          <div class="card">
-            <div class="card-head"><div class="card-title">Risk Score Breakdown</div></div>
-            <div id="med-bars"></div>
-          </div>
-        </div>
-        <!-- WHO BMI Classification table (new) -->
-        <div class="card mb14" id="med-bmi-class"></div>
-        <div class="g2 mb14">
-          <div class="card"><div class="card-head"><div class="card-title">BMI vs Risk Score</div></div><div class="chart-wrap ch-sm"><canvas id="ch-med-bmi"></canvas></div></div>
-          <div class="card"><div class="card-head"><div class="card-title">Diagnoses (Top 8)</div></div><div class="chart-wrap ch-sm"><canvas id="ch-med-dx"></canvas></div></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div class="card-title">Patient Risk Registry</div><button class="btn btn-ghost btn-sm" onclick="sortByRisk()">Sort by Risk ↓</button></div>
-          <div class="tbl-wrap" style="max-height:300px">
-            <table class="tbl"><thead><tr><th>Patient ID</th><th>Age</th><th>Gender</th><th>Diagnosis</th><th>BMI</th><th>Sys BP</th><th>Glucose</th><th>Cholesterol</th><th>Smoker</th><th>Risk Score</th><th>Level</th></tr></thead><tbody id="med-tbl-body"></tbody></table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════ PALEONTOLOGY ══════ -->
-    <div id="pg-paleontology" class="page">
-      <div class="page-hdr">
-        <h1 class="page-title">Paleontology <em>Analysis</em> 🦕</h1>
-        <p class="page-desc" style="color:#c8923a">Fossil classification · Geological era distribution · Depth vs Fossil Age correlation · Taxon analysis (الحفريات)</p>
-      </div>
-      <div id="paleo-gate"></div>
-      <div id="paleo-body" style="display:none">
-        <div class="tiles" id="paleo-tiles"></div>
-        <!-- Primary chart: Depth vs Fossil Age -->
-        <div class="card mb14">
-          <div class="card-head">
-            <div><div class="card-title">Depth (m) vs Fossil Age (Mya)</div><div class="card-sub">Primary Geological Metric — deeper layers = older fossils</div></div>
-          </div>
-          <div class="chart-wrap ch-lg"><canvas id="ch-paleo-da"></canvas></div>
-        </div>
-        <!-- Steno's Law of Superposition statistical test (new) -->
-        <div class="card mb14" id="paleo-steno"></div>
-        <div class="g2 mb14">
-          <div class="card"><div class="card-head"><div class="card-title">Geological Era Distribution</div></div><div class="chart-wrap ch-md"><canvas id="ch-paleo-era"></canvas></div></div>
-          <div class="card"><div class="card-head"><div class="card-title">Taxon Group Breakdown</div></div><div class="chart-wrap ch-md"><canvas id="ch-paleo-taxon"></canvas></div></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div class="card-title">Fossil Registry</div></div>
-          <div class="tbl-wrap" style="max-height:320px">
-            <table class="tbl">
-              <thead><tr><th>ID</th><th>Site</th><th>Geological Era</th><th>Taxon Group</th><th>Age (Mya)</th><th>Depth (m)</th><th>Size (cm)</th><th>Preservation</th><th>Rock Type</th></tr></thead>
-              <tbody id="paleo-tbl-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════ CHARTS ══════ -->
-    <div id="pg-charts" class="page">
-      <div class="page-hdr"><h1 class="page-title">Charts &amp; <em>Graphs</em></h1><p class="page-desc">Build any chart — histogram, bar, line, scatter, pie, box plot, area</p></div>
-      <div id="charts-gate"></div>
-      <div id="charts-body" style="display:none">
-        <div class="card mb14">
-          <div class="g3">
-            <div class="field"><label>Chart Type</label>
-              <select class="inp" id="chart-type" onchange="buildCustomChart()">
-                <option>Histogram</option><option>Bar Chart</option><option>Horizontal Bar</option>
-                <option>Line Chart</option><option>Area Chart</option><option>Scatter Plot</option>
-                <option>Pie Chart</option><option>Doughnut</option><option>Box Plot (approx.)</option>
-              </select></div>
-            <div class="field"><label>Primary Variable (X)</label><select class="inp" id="chart-vx" onchange="buildCustomChart()"></select></div>
-            <div class="field" id="chart-vy-wrap"><label>Secondary Variable (Y)</label><select class="inp" id="chart-vy" onchange="buildCustomChart()"></select></div>
-          </div>
-        </div>
-        <div class="card"><div class="chart-wrap ch-xl"><canvas id="ch-custom"></canvas></div></div>
-      </div>
-    </div>
-
-    <!-- ══════ REPORT ══════ -->
-    <div id="pg-report" class="page">
-      <div class="page-hdr"><h1 class="page-title">Export <em>Report</em></h1><p class="page-desc">Generate a comprehensive analysis report and download as HTML</p></div>
-      <div class="g2">
-        <div class="card">
-          <div class="card-title mb12">Report Settings</div>
-          <div class="field"><label>Report Title</label><input type="text" class="inp" id="rpt-title" value="StatIQ Analysis Report"></div>
-          <div class="field"><label>Author</label><input type="text" class="inp" id="rpt-author" value="Statistical Analyst"></div>
-          <div class="field"><label>Organization</label><input type="text" class="inp" id="rpt-org" value="Research Department"></div>
-          <div class="field"><label>Include Sections</label>
-            <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px">
-              <label class="flex" style="cursor:pointer;font-size:12px;color:var(--text-body)"><input type="checkbox" id="rpt-s1" checked style="margin-right:4px"> Quick Summary (Mean, Max, Min, SD)</label>
-              <label class="flex" style="cursor:pointer;font-size:12px;color:var(--text-body)"><input type="checkbox" id="rpt-s2" checked style="margin-right:4px"> Full Descriptive Statistics</label>
-              <label class="flex" style="cursor:pointer;font-size:12px;color:var(--text-body)"><input type="checkbox" id="rpt-s3" checked style="margin-right:4px"> Correlation Matrix</label>
-              <label class="flex" style="cursor:pointer;font-size:12px;color:var(--text-body)"><input type="checkbox" id="rpt-s4" checked style="margin-right:4px"> Auto-Generated Insights</label>
-              <label class="flex" style="cursor:pointer;font-size:12px;color:var(--text-body)"><input type="checkbox" id="rpt-s5" style="margin-right:4px"> Frequency Tables</label>
+          <div id="cmp-gate"></div>
+          <div id="cmp-body" style="display:none">
+            <div class="tabs">
+              <div class="tab on" onclick="cmpTab('t1',this)">One-Sample T-Test</div>
+              <div class="tab" onclick="cmpTab('t2',this)">Independent Samples</div>
+              <div class="tab" onclick="cmpTab('tp',this)">Paired Samples</div>
+            </div>
+            <div id="ct-t1">
+              <div class="g2">
+                <div class="card">
+                  <div class="card-title mb12">Test Configuration</div>
+                  <div class="field"><label>Test Variable</label><select class="inp" id="t1-var"></select></div>
+                  <div class="field"><label>Hypothesised Mean (μ₀)</label><input type="number" class="inp" id="t1-mu"
+                      value="0"></div>
+                  <div class="field"><label>Significance Level (α)</label><select class="inp" id="t1-a">
+                      <option value=".05">.05</option>
+                      <option value=".01">.01</option>
+                      <option value=".10">.10</option>
+                    </select></div>
+                  <button class="btn btn-primary fw" onclick="runT1()">Run Test →</button>
+                </div>
+                <div class="card" id="t1-out">
+                  <p style="color:var(--text-muted);font-size:12px">Configure parameters and click Run</p>
+                </div>
+              </div>
+            </div>
+            <div id="ct-t2" style="display:none">
+              <div class="g2">
+                <div class="card">
+                  <div class="field"><label>Variable 1</label><select class="inp" id="t2-v1"></select></div>
+                  <div class="field"><label>Variable 2</label><select class="inp" id="t2-v2"></select></div>
+                  <div class="field"><label>α</label><select class="inp" id="t2-a">
+                      <option value=".05">.05</option>
+                      <option value=".01">.01</option>
+                      <option value=".10">.10</option>
+                    </select></div>
+                  <button class="btn btn-primary fw" onclick="runT2()">Run Independent T-Test →</button>
+                </div>
+                <div class="card" id="t2-out">
+                  <p style="color:var(--text-muted);font-size:12px">Configure and run</p>
+                </div>
+              </div>
+            </div>
+            <div id="ct-tp" style="display:none">
+              <div class="g2">
+                <div class="card">
+                  <div class="field"><label>Variable 1 (Before)</label><select class="inp" id="tp-v1"></select></div>
+                  <div class="field"><label>Variable 2 (After)</label><select class="inp" id="tp-v2"></select></div>
+                  <button class="btn btn-primary fw" onclick="runTP()">Run Paired T-Test →</button>
+                </div>
+                <div class="card" id="tp-out">
+                  <p style="color:var(--text-muted);font-size:12px">Configure and run</p>
+                </div>
+              </div>
             </div>
           </div>
-          <button class="btn btn-primary fw mt12" onclick="generateReport()">Download Report</button>
         </div>
-        <div class="card"><div class="card-title mb12">Preview</div><div id="rpt-preview" style="font-size:12px;color:var(--text-muted)">Configure and generate report</div></div>
-      </div>
-    </div>
 
-  </div><!-- /content-area -->
-</div><!-- /main -->
-</div><!-- /app -->
+        <!-- ══════ ANOVA ══════ -->
+        <div id="pg-anova" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title">Analysis of <em>Variance</em></h1>
+            <p class="page-desc">One-way ANOVA with F-test, eta-squared effect size, and group means plot</p>
+          </div>
+          <div id="anova-gate"></div>
+          <div id="anova-body" style="display:none">
+            <div class="g2 mb14">
+              <div class="card">
+                <div class="field"><label>Dependent Variable (Numeric)</label><select class="inp" id="av-dep"></select>
+                </div>
+                <div class="field"><label>Factor / Grouping Variable</label><select class="inp" id="av-fac"></select>
+                </div>
+                <button class="btn btn-primary fw" onclick="runAnova()">Run One-Way ANOVA →</button>
+              </div>
+              <div class="card" id="anova-out">
+                <p style="color:var(--text-muted);font-size:12px">Select variables and run ANOVA</p>
+              </div>
+            </div>
+            <div class="card" id="anova-chart-card" style="display:none">
+              <div class="card-head">
+                <div class="card-title">Group Means Comparison</div>
+              </div>
+              <div class="chart-wrap ch-md"><canvas id="ch-anova"></canvas></div>
+            </div>
+          </div>
+        </div>
 
-<div id="toast-container"></div>
+        <!-- ══════ NON-PARAMETRIC ══════ -->
+        <div id="pg-nonparam" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title"><em>Non-Parametric</em> Tests</h1>
+            <p class="page-desc">Mann-Whitney U, Wilcoxon signed-rank, Kruskal-Wallis H, and Chi-Square goodness-of-fit
+            </p>
+          </div>
+          <div id="np-gate"></div>
+          <div id="np-body" style="display:none">
+            <div class="tabs">
+              <div class="tab on" onclick="npTab('mw',this)">Mann-Whitney U</div>
+              <div class="tab" onclick="npTab('wx',this)">Wilcoxon</div>
+              <div class="tab" onclick="npTab('kw',this)">Kruskal-Wallis</div>
+              <div class="tab" onclick="npTab('chi',this)">Chi-Square GOF</div>
+            </div>
+            <div id="np-mw">
+              <div class="g2">
+                <div class="card">
+                  <div class="field"><label>Variable 1</label><select class="inp" id="mw-v1"></select></div>
+                  <div class="field"><label>Variable 2</label><select class="inp" id="mw-v2"></select></div>
+                  <button class="btn btn-primary fw" onclick="runMW()">Run Mann-Whitney U →</button>
+                </div>
+                <div class="card" id="mw-out">
+                  <p style="color:var(--text-muted);font-size:12px">Run test to see results</p>
+                </div>
+              </div>
+            </div>
+            <div id="np-wx" style="display:none">
+              <div class="g2">
+                <div class="card">
+                  <div class="field"><label>Variable 1</label><select class="inp" id="wx-v1"></select></div>
+                  <div class="field"><label>Variable 2</label><select class="inp" id="wx-v2"></select></div>
+                  <button class="btn btn-primary fw" onclick="runWX()">Run Wilcoxon →</button>
+                </div>
+                <div class="card" id="wx-out">
+                  <p style="color:var(--text-muted);font-size:12px">Run test to see results</p>
+                </div>
+              </div>
+            </div>
+            <div id="np-kw" style="display:none">
+              <div class="g2">
+                <div class="card">
+                  <div class="field"><label>Numeric Variable</label><select class="inp" id="kw-dep"></select></div>
+                  <div class="field"><label>Grouping Variable</label><select class="inp" id="kw-grp"></select></div>
+                  <button class="btn btn-primary fw" onclick="runKW()">Run Kruskal-Wallis →</button>
+                </div>
+                <div class="card" id="kw-out">
+                  <p style="color:var(--text-muted);font-size:12px">Run test to see results</p>
+                </div>
+              </div>
+            </div>
+            <div id="np-chi" style="display:none">
+              <div class="g2">
+                <div class="card">
+                  <div class="field"><label>Categorical Variable</label><select class="inp" id="chi-v"></select></div>
+                  <button class="btn btn-primary fw" onclick="runChiGOF()">Run Chi-Square GOF →</button>
+                </div>
+                <div class="card" id="chi-out">
+                  <p style="color:var(--text-muted);font-size:12px">Run test to see results</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-<!-- Logic -->
-<script src="analysis.js"></script>
+        <!-- ══════ REGRESSION ══════ -->
+        <div id="pg-regression" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title">Regression <em>Analysis</em></h1>
+            <p class="page-desc">Simple linear and multiple regression with R², ANOVA table, coefficients, and residual
+              diagnostics</p>
+          </div>
+          <div id="reg-gate"></div>
+          <div id="reg-body" style="display:none">
+            <div class="tabs">
+              <div class="tab on" onclick="regTab('sl',this)">Simple Linear</div>
+              <div class="tab" onclick="regTab('mr',this)">Multiple Regression</div>
+            </div>
+            <div id="rt-sl">
+              <div class="g2 mb14">
+                <div class="card">
+                  <div class="field"><label>Dependent Variable (Y)</label><select class="inp" id="sl-y"></select></div>
+                  <div class="field"><label>Independent Variable (X)</label><select class="inp" id="sl-x"></select>
+                  </div>
+                  <button class="btn btn-primary fw" onclick="runSLR()">Run Linear Regression →</button>
+                </div>
+                <div class="card" id="slr-out">
+                  <p style="color:var(--text-muted);font-size:12px">Select variables and run</p>
+                </div>
+              </div>
+              <div class="card" id="slr-chart-card" style="display:none">
+                <div class="card-head">
+                  <div class="card-title">Regression Plot</div>
+                  <div class="card-sub" id="slr-eq"></div>
+                </div>
+                <div class="chart-wrap ch-lg"><canvas id="ch-slr"></canvas></div>
+              </div>
+            </div>
+            <div id="rt-mr" style="display:none">
+              <div class="card mb14">
+                <div class="g2">
+                  <div class="field"><label>Dependent Variable (Y)</label><select class="inp" id="mr-y"></select></div>
+                  <div class="field"><label>Predictors (X) — Ctrl/⌘ for multiple</label><select class="inp" id="mr-xs"
+                      multiple style="height:100px"></select></div>
+                </div>
+                <button class="btn btn-primary mt12" onclick="runMR()">Run Multiple Regression →</button>
+              </div>
+              <div id="mr-out"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════ CORRELATION ══════ -->
+        <div id="pg-correlation" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title">Correlation <em>Matrix</em></h1>
+            <p class="page-desc">Pearson and Spearman rank-order correlations with significance highlighting</p>
+          </div>
+          <div id="corr-gate"></div>
+          <div id="corr-body" style="display:none">
+            <div class="g2 mb14">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">Correlation Matrix</div>
+                    <div class="card-sub">Hover cells for exact values</div>
+                  </div>
+                  <select class="inp" id="corr-method" onchange="buildCorrMatrix()"
+                    style="width:120px;font-size:11px;padding:5px 8px">
+                    <option>Pearson</option>
+                    <option>Spearman</option>
+                  </select>
+                </div>
+                <div class="corr-outer" id="corr-matrix-wrap"></div>
+              </div>
+              <div>
+                <div class="card mb14">
+                  <div class="card-head">
+                    <div class="card-title">Scatter Plot</div>
+                  </div>
+                  <div class="flex mb10" style="gap:6px">
+                    <select class="inp" id="sc-x" onchange="updateScatter()" style="flex:1;font-size:11px"></select>
+                    <span style="color:var(--text-muted);padding-top:9px;font-size:11px;flex-shrink:0">vs</span>
+                    <select class="inp" id="sc-y" onchange="updateScatter()" style="flex:1;font-size:11px"></select>
+                  </div>
+                  <div class="chart-wrap ch-md"><canvas id="ch-scatter"></canvas></div>
+                  <div id="sc-rval" class="mt8"
+                    style="text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--text-body)"></div>
+                </div>
+                <div class="card">
+                  <div class="card-head">
+                    <div class="card-title">Strong Correlations (|r|&gt;0.3)</div>
+                  </div>
+                  <div class="tbl-wrap" style="max-height:180px">
+                    <table class="tbl">
+                      <thead>
+                        <tr>
+                          <th>Var 1</th>
+                          <th>Var 2</th>
+                          <th>r</th>
+                          <th>Strength</th>
+                          <th>Direction</th>
+                        </tr>
+                      </thead>
+                      <tbody id="corr-pairs-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════ FACTOR ANALYSIS ══════ -->
+        <div id="pg-factor" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title">Factor Analysis <em>(PCA)</em></h1>
+            <p class="page-desc">Principal Component Analysis — reduce dimensionality and identify latent structure</p>
+          </div>
+          <div id="fa-gate"></div>
+          <div id="fa-body" style="display:none">
+            <div class="card mb14">
+              <div class="field"><label>Select Variables for PCA (hold Ctrl/⌘ to select multiple)</label><select
+                  class="inp" id="fa-vars" multiple style="height:130px"></select></div>
+              <button class="btn btn-primary" onclick="runPCA()">Run PCA →</button>
+            </div>
+            <div id="fa-out"></div>
+          </div>
+        </div>
+
+        <!-- ══════ MEDICAL ══════ -->
+        <div id="pg-medical" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title">Medical <em>Analysis</em> 🏥</h1>
+            <p class="page-desc" style="color:var(--medical)">Patient health metrics · Age vs Blood Pressure · Risk
+              scoring · Clinical correlations</p>
+          </div>
+          <div id="med-gate"></div>
+          <div id="med-body" style="display:none">
+            <div class="tiles" id="med-tiles"></div>
+            <!-- Primary chart: Age vs Blood Pressure -->
+            <div class="card mb14">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Age vs Systolic Blood Pressure</div>
+                  <div class="card-sub">Primary Health Metric — scatter plot</div>
+                </div>
+              </div>
+              <div class="chart-wrap ch-lg"><canvas id="ch-med-ageBP"></canvas></div>
+            </div>
+            <div class="g2 mb14">
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Risk Level Distribution</div>
+                </div>
+                <div class="chart-wrap ch-md"><canvas id="ch-med-risk"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Risk Score Breakdown</div>
+                </div>
+                <div id="med-bars"></div>
+              </div>
+            </div>
+            <!-- WHO BMI Classification table (new) -->
+            <div class="card mb14" id="med-bmi-class"></div>
+            <div class="g2 mb14">
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">BMI vs Risk Score</div>
+                </div>
+                <div class="chart-wrap ch-sm"><canvas id="ch-med-bmi"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Diagnoses (Top 8)</div>
+                </div>
+                <div class="chart-wrap ch-sm"><canvas id="ch-med-dx"></canvas></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Patient Risk Registry</div><button class="btn btn-ghost btn-sm"
+                  onclick="sortByRisk()">Sort by Risk ↓</button>
+              </div>
+              <div class="tbl-wrap" style="max-height:300px">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>Patient ID</th>
+                      <th>Age</th>
+                      <th>Gender</th>
+                      <th>Diagnosis</th>
+                      <th>BMI</th>
+                      <th>Sys BP</th>
+                      <th>Glucose</th>
+                      <th>Cholesterol</th>
+                      <th>Smoker</th>
+                      <th>Risk Score</th>
+                      <th>Level</th>
+                    </tr>
+                  </thead>
+                  <tbody id="med-tbl-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════ PALEONTOLOGY ══════ -->
+        <div id="pg-paleontology" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title">Paleontology <em>Analysis</em> 🦕</h1>
+            <p class="page-desc" style="color:#c8923a">Fossil classification · Geological era distribution · Depth vs
+              Fossil Age correlation · Taxon analysis (الحفريات)</p>
+          </div>
+          <div id="paleo-gate"></div>
+          <div id="paleo-body" style="display:none">
+            <div class="tiles" id="paleo-tiles"></div>
+            <!-- Primary chart: Depth vs Fossil Age -->
+            <div class="card mb14">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Depth (m) vs Fossil Age (Mya)</div>
+                  <div class="card-sub">Primary Geological Metric — deeper layers = older fossils</div>
+                </div>
+              </div>
+              <div class="chart-wrap ch-lg"><canvas id="ch-paleo-da"></canvas></div>
+            </div>
+            <!-- Steno's Law of Superposition statistical test (new) -->
+            <div class="card mb14" id="paleo-steno"></div>
+            <div class="g2 mb14">
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Geological Era Distribution</div>
+                </div>
+                <div class="chart-wrap ch-md"><canvas id="ch-paleo-era"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Taxon Group Breakdown</div>
+                </div>
+                <div class="chart-wrap ch-md"><canvas id="ch-paleo-taxon"></canvas></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Fossil Registry</div>
+              </div>
+              <div class="tbl-wrap" style="max-height:320px">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Site</th>
+                      <th>Geological Era</th>
+                      <th>Taxon Group</th>
+                      <th>Age (Mya)</th>
+                      <th>Depth (m)</th>
+                      <th>Size (cm)</th>
+                      <th>Preservation</th>
+                      <th>Rock Type</th>
+                    </tr>
+                  </thead>
+                  <tbody id="paleo-tbl-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════ CHARTS ══════ -->
+        <div id="pg-charts" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title">Charts &amp; <em>Graphs</em></h1>
+            <p class="page-desc">Build any chart — histogram, bar, line, scatter, pie, box plot, area</p>
+          </div>
+          <div id="charts-gate"></div>
+          <div id="charts-body" style="display:none">
+            <div class="card mb14">
+              <div class="g3">
+                <div class="field"><label>Chart Type</label>
+                  <select class="inp" id="chart-type" onchange="buildCustomChart()">
+                    <option>Histogram</option>
+                    <option>Bar Chart</option>
+                    <option>Horizontal Bar</option>
+                    <option>Line Chart</option>
+                    <option>Area Chart</option>
+                    <option>Scatter Plot</option>
+                    <option>Pie Chart</option>
+                    <option>Doughnut</option>
+                    <option>Box Plot (approx.)</option>
+                  </select>
+                </div>
+                <div class="field"><label>Primary Variable (X)</label><select class="inp" id="chart-vx"
+                    onchange="buildCustomChart()"></select></div>
+                <div class="field" id="chart-vy-wrap"><label>Secondary Variable (Y)</label><select class="inp"
+                    id="chart-vy" onchange="buildCustomChart()"></select></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="chart-wrap ch-xl"><canvas id="ch-custom"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════ REPORT ══════ -->
+        <div id="pg-report" class="page">
+          <div class="page-hdr">
+            <h1 class="page-title">Export <em>Report</em></h1>
+            <p class="page-desc">Generate a comprehensive analysis report and download as HTML</p>
+          </div>
+          <div class="g2">
+            <div class="card">
+              <div class="card-title mb12">Report Settings</div>
+              <div class="field"><label>Report Title</label><input type="text" class="inp" id="rpt-title"
+                  value="StatIQ Analysis Report"></div>
+              <div class="field"><label>Author</label><input type="text" class="inp" id="rpt-author"
+                  value="Statistical Analyst"></div>
+              <div class="field"><label>Organization</label><input type="text" class="inp" id="rpt-org"
+                  value="Research Department"></div>
+              <div class="field"><label>Include Sections</label>
+                <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px">
+                  <label class="flex" style="cursor:pointer;font-size:12px;color:var(--text-body)"><input
+                      type="checkbox" id="rpt-s1" checked style="margin-right:4px"> Quick Summary (Mean, Max, Min,
+                    SD)</label>
+                  <label class="flex" style="cursor:pointer;font-size:12px;color:var(--text-body)"><input
+                      type="checkbox" id="rpt-s2" checked style="margin-right:4px"> Full Descriptive Statistics</label>
+                  <label class="flex" style="cursor:pointer;font-size:12px;color:var(--text-body)"><input
+                      type="checkbox" id="rpt-s3" checked style="margin-right:4px"> Correlation Matrix</label>
+                  <label class="flex" style="cursor:pointer;font-size:12px;color:var(--text-body)"><input
+                      type="checkbox" id="rpt-s4" checked style="margin-right:4px"> Auto-Generated Insights</label>
+                  <label class="flex" style="cursor:pointer;font-size:12px;color:var(--text-body)"><input
+                      type="checkbox" id="rpt-s5" style="margin-right:4px"> Frequency Tables</label>
+                </div>
+              </div>
+              <button class="btn btn-primary fw mt12" onclick="generateReport()">Download Report</button>
+            </div>
+            <div class="card">
+              <div class="card-title mb12">Preview</div>
+              <div id="rpt-preview" style="font-size:12px;color:var(--text-muted)">Configure and generate report</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /content-area -->
+    </div><!-- /main -->
+  </div><!-- /app -->
+
+  <div id="toast-container"></div>
+
+  <!-- Logic -->
+  <script src="analysis.js"></script>
 </body>
+
 </html>
